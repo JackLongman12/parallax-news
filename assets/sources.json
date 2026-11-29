@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Seed catalog. Bias codes: FL,L,LL,C,LR,R,FR (country-relative). f = factuality VH,H,MF,M,L. s = state-affiliated. t = topic specialisms. Ratings are a community seed, reviewed November 2026; corrections welcome as PRs (see Settings > About > How we rate outlets). Unknown outlets are rated live from Wikidata (CC0) or shown as Unrated. Local outlets are discovered live from Wikidata per place.",
+ "note": "Seed catalog. Bias codes: FL,L,LL,C,LR,R,FR (country-relative). f = factuality VH,H,MF,M,L. s = state-affiliated. t = topic specialisms. Ratings are a community seed, reviewed November 2026; corrections welcome as PRs (see Settings > About > How we rate outlets). State media are rated by the government line they carry. Unknown outlets are rated live from Wikidata (CC0) or shown as Unrated. Local outlets are discovered live from Wikidata per place.",
  "sources": [
   {
    "d": "apnews.com",
@@ -1309,6 +1309,7 @@
    "d": "rt.com",
    "n": "RT",
    "c": "RU",
+   "b": "LR",
    "f": "L",
    "s": true,
    "o": "Government of Russia"
@@ -1317,6 +1318,7 @@
    "d": "tass.com",
    "n": "TASS",
    "c": "RU",
+   "b": "LR",
    "f": "M",
    "s": true,
    "o": "Government of Russia"
@@ -1325,6 +1327,7 @@
    "d": "ria.ru",
    "n": "RIA Novosti",
    "c": "RU",
+   "b": "LR",
    "f": "L",
    "s": true,
    "o": "Government of Russia"
@@ -1347,6 +1350,7 @@
    "d": "aa.com.tr",
    "n": "Anadolu Agency",
    "c": "TR",
+   "b": "R",
    "f": "MF",
    "s": true
   },
@@ -1448,6 +1452,7 @@
    "d": "presstv.ir",
    "n": "Press TV",
    "c": "IR",
+   "b": "R",
    "f": "L",
    "s": true,
    "o": "Government of Iran"
@@ -1456,6 +1461,7 @@
    "d": "tehrantimes.com",
    "n": "Tehran Times",
    "c": "IR",
+   "b": "R",
    "f": "L",
    "s": true
   },
@@ -1611,6 +1617,7 @@
    "d": "globaltimes.cn",
    "n": "Global Times",
    "c": "CN",
+   "b": "L",
    "f": "L",
    "s": true,
    "o": "Chinese Communist Party"
@@ -1619,6 +1626,7 @@
    "d": "xinhuanet.com",
    "n": "Xinhua",
    "c": "CN",
+   "b": "L",
    "f": "M",
    "s": true,
    "o": "Government of China"
@@ -1627,6 +1635,7 @@
    "d": "news.cn",
    "n": "Xinhua",
    "c": "CN",
+   "b": "L",
    "f": "M",
    "s": true,
    "o": "Government of China"
@@ -1635,6 +1644,7 @@
    "d": "cgtn.com",
    "n": "CGTN",
    "c": "CN",
+   "b": "LL",
    "f": "M",
    "s": true,
    "o": "Government of China"
@@ -1643,6 +1653,7 @@
    "d": "chinadaily.com.cn",
    "n": "China Daily",
    "c": "CN",
+   "b": "L",
    "f": "M",
    "s": true
   },
@@ -1984,6 +1995,7 @@
    "d": "newtimes.co.rw",
    "n": "The New Times",
    "c": "RW",
+   "b": "C",
    "f": "M",
    "s": true
   },
@@ -2048,6 +2060,7 @@
    "d": "ahram.org.eg",
    "n": "Ahram Online",
    "c": "EG",
+   "b": "LR",
    "f": "M",
    "s": true
   },
@@ -2090,6 +2103,7 @@
    "d": "herald.co.zw",
    "n": "The Herald (Zimbabwe)",
    "c": "ZW",
+   "b": "L",
    "f": "M",
    "s": true
   },
@@ -2299,6 +2313,7 @@
    "d": "telesurtv.net",
    "n": "teleSUR",
    "c": "VE",
+   "b": "L",
    "f": "M",
    "s": true,
    "o": "Government of Venezuela"
@@ -2307,6 +2322,7 @@
    "d": "granma.cu",
    "n": "Granma",
    "c": "CU",
+   "b": "FL",
    "f": "L",
    "s": true,
    "o": "Communist Party of Cuba"
@@ -2343,6 +2359,7 @@
    "d": "theverge.com",
    "n": "The Verge",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology"
    ],
@@ -2352,6 +2369,7 @@
    "d": "techcrunch.com",
    "n": "TechCrunch",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology",
     "business"
@@ -2362,6 +2380,7 @@
    "d": "arstechnica.com",
    "n": "Ars Technica",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology",
     "science"
@@ -2382,6 +2401,7 @@
    "d": "engadget.com",
    "n": "Engadget",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology"
    ],
@@ -2391,6 +2411,7 @@
    "d": "theregister.com",
    "n": "The Register",
    "c": "GB",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2400,6 +2421,7 @@
    "d": "9to5google.com",
    "n": "9to5Google",
    "c": "US",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2409,6 +2431,7 @@
    "d": "9to5mac.com",
    "n": "9to5Mac",
    "c": "US",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2418,6 +2441,7 @@
    "d": "androidauthority.com",
    "n": "Android Authority",
    "c": "US",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2427,6 +2451,7 @@
    "d": "tomshardware.com",
    "n": "Tom's Hardware",
    "c": "US",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2436,6 +2461,7 @@
    "d": "restofworld.org",
    "n": "Rest of World",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology"
    ],
@@ -2445,6 +2471,7 @@
    "d": "technologyreview.com",
    "n": "MIT Technology Review",
    "c": "US",
+   "b": "LL",
    "t": [
     "technology",
     "ai"
@@ -2455,6 +2482,7 @@
    "d": "news.ycombinator.com",
    "n": "Hacker News",
    "c": "US",
+   "b": "C",
    "t": [
     "technology"
    ],
@@ -2464,6 +2492,7 @@
    "d": "the-decoder.com",
    "n": "The Decoder",
    "c": "DE",
+   "b": "C",
    "t": [
     "ai"
    ],
@@ -2473,6 +2502,7 @@
    "d": "venturebeat.com",
    "n": "VentureBeat",
    "c": "US",
+   "b": "C",
    "t": [
     "ai",
     "technology"
@@ -2483,6 +2513,7 @@
    "d": "huggingface.co",
    "n": "Hugging Face Blog",
    "c": "US",
+   "b": "C",
    "t": [
     "ai"
    ],
@@ -2492,6 +2523,7 @@
    "d": "marktechpost.com",
    "n": "MarkTechPost",
    "c": "US",
+   "b": "C",
    "t": [
     "ai"
    ],
@@ -2501,6 +2533,7 @@
    "d": "blog.google",
    "n": "Google Blog",
    "c": "US",
+   "b": "C",
    "t": [
     "ai",
     "technology"
@@ -2511,6 +2544,7 @@
    "d": "sciencedaily.com",
    "n": "ScienceDaily",
    "c": "US",
+   "b": "C",
    "t": [
     "science"
    ],
@@ -2520,6 +2554,7 @@
    "d": "nature.com",
    "n": "Nature",
    "c": "GB",
+   "b": "LL",
    "f": "VH",
    "t": [
     "science"
@@ -2530,6 +2565,7 @@
    "d": "newscientist.com",
    "n": "New Scientist",
    "c": "GB",
+   "b": "LL",
    "t": [
     "science"
    ],
@@ -2539,6 +2575,7 @@
    "d": "phys.org",
    "n": "Phys.org",
    "c": "GB",
+   "b": "C",
    "t": [
     "science"
    ],
@@ -2548,6 +2585,7 @@
    "d": "quantamagazine.org",
    "n": "Quanta Magazine",
    "c": "US",
+   "b": "C",
    "t": [
     "science"
    ],
@@ -2557,6 +2595,7 @@
    "d": "space.com",
    "n": "Space.com",
    "c": "US",
+   "b": "C",
    "t": [
     "space"
    ],
@@ -2566,6 +2605,7 @@
    "d": "spacenews.com",
    "n": "SpaceNews",
    "c": "US",
+   "b": "C",
    "t": [
     "space"
    ],
@@ -2575,6 +2615,7 @@
    "d": "nasa.gov",
    "n": "NASA",
    "c": "US",
+   "b": "C",
    "s": true,
    "t": [
     "space"
@@ -2585,6 +2626,7 @@
    "d": "statnews.com",
    "n": "STAT",
    "c": "US",
+   "b": "LL",
    "t": [
     "health"
    ],
@@ -2594,6 +2636,7 @@
    "d": "medicalxpress.com",
    "n": "Medical Xpress",
    "c": "GB",
+   "b": "C",
    "t": [
     "health"
    ],
@@ -2603,6 +2646,7 @@
    "d": "kffhealthnews.org",
    "n": "KFF Health News",
    "c": "US",
+   "b": "LL",
    "t": [
     "health"
    ],
@@ -2612,6 +2656,7 @@
    "d": "espn.com",
    "n": "ESPN",
    "c": "US",
+   "b": "LL",
    "t": [
     "sports"
    ],
@@ -2621,6 +2666,7 @@
    "d": "skysports.com",
    "n": "Sky Sports",
    "c": "GB",
+   "b": "C",
    "t": [
     "sports"
    ],
@@ -2630,6 +2676,7 @@
    "d": "cbssports.com",
    "n": "CBS Sports",
    "c": "US",
+   "b": "C",
    "t": [
     "sports"
    ],
@@ -2639,6 +2686,7 @@
    "d": "marca.com",
    "n": "Marca",
    "c": "ES",
+   "b": "C",
    "t": [
     "sports"
    ]
@@ -2647,6 +2695,7 @@
    "d": "gazzetta.it",
    "n": "La Gazzetta dello Sport",
    "c": "IT",
+   "b": "C",
    "t": [
     "sports"
    ]
@@ -2655,6 +2704,7 @@
    "d": "lequipe.fr",
    "n": "L'Équipe",
    "c": "FR",
+   "b": "C",
    "t": [
     "sports"
    ]
@@ -2663,6 +2713,7 @@
    "d": "cricbuzz.com",
    "n": "Cricbuzz",
    "c": "IN",
+   "b": "C",
    "t": [
     "sports"
    ]
@@ -2671,6 +2722,7 @@
    "d": "variety.com",
    "n": "Variety",
    "c": "US",
+   "b": "LL",
    "t": [
     "entertainment"
    ],
@@ -2680,6 +2732,7 @@
    "d": "hollywoodreporter.com",
    "n": "The Hollywood Reporter",
    "c": "US",
+   "b": "LL",
    "t": [
     "entertainment"
    ],
@@ -2689,6 +2742,7 @@
    "d": "deadline.com",
    "n": "Deadline",
    "c": "US",
+   "b": "LL",
    "t": [
     "entertainment"
    ],
@@ -2708,6 +2762,7 @@
    "d": "pitchfork.com",
    "n": "Pitchfork",
    "c": "US",
+   "b": "LL",
    "t": [
     "entertainment"
    ],
@@ -2717,6 +2772,7 @@
    "d": "ign.com",
    "n": "IGN",
    "c": "US",
+   "b": "C",
    "t": [
     "gaming"
    ],
@@ -2726,6 +2782,7 @@
    "d": "polygon.com",
    "n": "Polygon",
    "c": "US",
+   "b": "LL",
    "t": [
     "gaming"
    ],
@@ -2735,6 +2792,7 @@
    "d": "eurogamer.net",
    "n": "Eurogamer",
    "c": "GB",
+   "b": "C",
    "t": [
     "gaming"
    ],
@@ -2744,6 +2802,7 @@
    "d": "pcgamer.com",
    "n": "PC Gamer",
    "c": "US",
+   "b": "C",
    "t": [
     "gaming"
    ],
@@ -2753,6 +2812,7 @@
    "d": "kotaku.com",
    "n": "Kotaku",
    "c": "US",
+   "b": "LL",
    "t": [
     "gaming"
    ],
@@ -2784,6 +2844,7 @@
    "d": "coindesk.com",
    "n": "CoinDesk",
    "c": "US",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -2793,6 +2854,7 @@
    "d": "cointelegraph.com",
    "n": "Cointelegraph",
    "c": "US",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -2811,6 +2873,7 @@
    "d": "insideclimatenews.org",
    "n": "Inside Climate News",
    "c": "US",
+   "b": "LL",
    "t": [
     "environment"
    ],
@@ -2820,6 +2883,7 @@
    "d": "carbonbrief.org",
    "n": "Carbon Brief",
    "c": "GB",
+   "b": "LL",
    "t": [
     "environment"
    ],
@@ -2839,6 +2903,7 @@
    "d": "news.mongabay.com",
    "n": "Mongabay",
    "c": "US",
+   "b": "LL",
    "t": [
     "environment"
    ],
@@ -2848,6 +2913,7 @@
    "d": "electrek.co",
    "n": "Electrek",
    "c": "US",
+   "b": "LL",
    "t": [
     "autos"
    ],
@@ -2857,6 +2923,7 @@
    "d": "motor1.com",
    "n": "Motor1",
    "c": "US",
+   "b": "C",
    "t": [
     "autos"
    ],
@@ -2866,6 +2933,7 @@
    "d": "insideevs.com",
    "n": "InsideEVs",
    "c": "US",
+   "b": "C",
    "t": [
     "autos"
    ],
@@ -2875,6 +2943,7 @@
    "d": "eater.com",
    "n": "Eater",
    "c": "US",
+   "b": "LL",
    "t": [
     "travel"
    ],
@@ -2884,6 +2953,7 @@
    "d": "cntraveler.com",
    "n": "Condé Nast Traveler",
    "c": "US",
+   "b": "C",
    "t": [
     "travel"
    ],
@@ -2893,6 +2963,7 @@
    "d": "chalkbeat.org",
    "n": "Chalkbeat",
    "c": "US",
+   "b": "LL",
    "t": [
     "education"
    ],
@@ -2902,6 +2973,7 @@
    "d": "edsurge.com",
    "n": "EdSurge",
    "c": "US",
+   "b": "C",
    "t": [
     "education"
    ],
@@ -2930,6 +3002,7 @@
    "d": "lifehacker.com",
    "n": "Lifehacker",
    "c": "US",
+   "b": "LL",
    "t": [
     "lifestyle"
    ],
@@ -2950,6 +3023,7 @@
    "d": "investing.com",
    "n": "Investing.com",
    "c": "IL",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -2959,6 +3033,7 @@
    "d": "seekingalpha.com",
    "n": "Seeking Alpha",
    "c": "US",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -2978,6 +3053,7 @@
    "d": "nasdaq.com",
    "n": "Nasdaq",
    "c": "US",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -2997,6 +3073,7 @@
    "d": "kiplinger.com",
    "n": "Kiplinger",
    "c": "US",
+   "b": "C",
    "t": [
     "finance"
    ],
@@ -3006,6 +3083,7 @@
    "d": "fxstreet.com",
    "n": "FXStreet",
    "c": "ES",
+   "b": "C",
    "t": [
     "finance"
    ],
