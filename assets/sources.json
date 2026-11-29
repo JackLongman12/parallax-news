@@ -3088,6 +3088,1427 @@
     "finance"
    ],
    "rss": "https://www.fxstreet.com/rss/news"
+  },
+  {
+   "d": "msn.com",
+   "n": "MSN",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "yahoo.com",
+   "n": "Yahoo News",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "aol.com",
+   "n": "AOL",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "aol.co.uk",
+   "n": "AOL UK",
+   "c": "GB",
+   "b": "LL"
+  },
+  {
+   "d": "newsbreak.com",
+   "n": "NewsBreak",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "mashable.com",
+   "n": "Mashable",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "wisevoter.com",
+   "n": "Wisevoter",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "goal.com",
+   "n": "Goal.com",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "espn.in",
+   "n": "ESPN India",
+   "c": "IN",
+   "b": "LL"
+  },
+  {
+   "d": "espn.com.au",
+   "n": "ESPN Australia",
+   "c": "AU",
+   "b": "LL"
+  },
+  {
+   "d": "espn.com.sg",
+   "n": "ESPN Singapore",
+   "c": "SG",
+   "b": "LL"
+  },
+  {
+   "d": "espn.co.uk",
+   "n": "ESPN UK",
+   "c": "GB",
+   "b": "LL"
+  },
+  {
+   "d": "espn.ph",
+   "n": "ESPN Philippines",
+   "c": "PH",
+   "b": "LL"
+  },
+  {
+   "d": "espn.com.mx",
+   "n": "ESPN México",
+   "c": "MX",
+   "b": "LL"
+  },
+  {
+   "d": "espn.com.ar",
+   "n": "ESPN Argentina",
+   "c": "AR",
+   "b": "LL"
+  },
+  {
+   "d": "imdb.com",
+   "n": "IMDb",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tradingview.com",
+   "n": "TradingView",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tdtnews.com",
+   "n": "Temple Daily Telegram",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "mlq.ai",
+   "n": "MLQ.ai",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "news.ssbcrack.com",
+   "n": "SSBCrack",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "mezha.net",
+   "n": "Mezha.net",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "ua.news",
+   "n": "UA.News",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "newsbytesapp.com",
+   "n": "NewsBytes",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "khelnow.com",
+   "n": "Khel Now",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "livemint.com",
+   "n": "Mint",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "economictimes.com",
+   "n": "The Economic Times",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "turkiyetoday.com",
+   "n": "Türkiye Today",
+   "c": "TR",
+   "b": "LR"
+  },
+  {
+   "d": "abcnews.com",
+   "n": "ABC News",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "dailymail.com",
+   "n": "Daily Mail",
+   "c": "GB",
+   "b": "R"
+  },
+  {
+   "d": "oskaloosa.com",
+   "n": "Oskaloosa Herald",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "moneycontrol.com",
+   "n": "Moneycontrol",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "outlookindia.com",
+   "n": "Outlook India",
+   "c": "IN",
+   "b": "LL"
+  },
+  {
+   "d": "malaymail.com",
+   "n": "Malay Mail",
+   "c": "MY",
+   "b": "C"
+  },
+  {
+   "d": "bleacherreport.com",
+   "n": "Bleacher Report",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "standard.co.uk",
+   "n": "London Evening Standard",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "dave.sport",
+   "n": "Dave.Sport",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "si.com",
+   "n": "Sports Illustrated",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "dailytimes.com.pk",
+   "n": "Daily Times",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "news18.com",
+   "n": "News18",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "3news.com",
+   "n": "3News",
+   "c": "GH",
+   "b": "C"
+  },
+  {
+   "d": "arise.tv",
+   "n": "Arise News",
+   "c": "NG",
+   "b": "C"
+  },
+  {
+   "d": "timesnownews.com",
+   "n": "Times Now",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "cricinfo.com",
+   "n": "ESPNcricinfo",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "lbc.co.uk",
+   "n": "LBC",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "inquisitr.com",
+   "n": "Inquisitr",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "devdiscourse.com",
+   "n": "Devdiscourse",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "geosuper.tv",
+   "n": "Geo Super",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "sportsnet.ca",
+   "n": "Sportsnet",
+   "c": "CA",
+   "b": "C"
+  },
+  {
+   "d": "talksport.com",
+   "n": "talkSPORT",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "thesun.ie",
+   "n": "The Irish Sun",
+   "c": "IE",
+   "b": "R"
+  },
+  {
+   "d": "the-sun.com",
+   "n": "The US Sun",
+   "c": "US",
+   "b": "R"
+  },
+  {
+   "d": "freemalaysiatoday.com",
+   "n": "Free Malaysia Today",
+   "c": "MY",
+   "b": "C"
+  },
+  {
+   "d": "zdnet.com",
+   "n": "ZDNET",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "notebookcheck.net",
+   "n": "Notebookcheck",
+   "c": "DE",
+   "b": "C"
+  },
+  {
+   "d": "teamtalk.com",
+   "n": "TEAMtalk",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "tuoitre.vn",
+   "n": "Tuổi Trẻ",
+   "c": "VN",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "dantri.com.vn",
+   "n": "Dân trí",
+   "c": "VN",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "vietnam.vn",
+   "n": "Vietnam.vn",
+   "c": "VN",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "vietnamnet.vn",
+   "n": "VietNamNet",
+   "c": "VN",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "vov.vn",
+   "n": "Voice of Vietnam",
+   "c": "VN",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "24h.com.vn",
+   "n": "Tin tức 24h",
+   "c": "VN",
+   "b": "C"
+  },
+  {
+   "d": "kenh14.vn",
+   "n": "Kenh14",
+   "c": "VN",
+   "b": "C"
+  },
+  {
+   "d": "cafef.vn",
+   "n": "CafeF",
+   "c": "VN",
+   "b": "C"
+  },
+  {
+   "d": "cnnbrasil.com.br",
+   "n": "CNN Brasil",
+   "c": "BR",
+   "b": "C"
+  },
+  {
+   "d": "bolnews.com",
+   "n": "BOL News",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "albawaba.com",
+   "n": "Al Bawaba",
+   "c": "JO",
+   "b": "C"
+  },
+  {
+   "d": "minutemirror.com.pk",
+   "n": "Minute Mirror",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "udaipurkiran.com",
+   "n": "Udaipur Kiran",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "wionews.com",
+   "n": "WION",
+   "c": "IN",
+   "b": "LR"
+  },
+  {
+   "d": "modernghana.com",
+   "n": "Modern Ghana",
+   "c": "GH",
+   "b": "C"
+  },
+  {
+   "d": "en.yenisafak.com",
+   "n": "Yeni Şafak",
+   "c": "TR",
+   "b": "R"
+  },
+  {
+   "d": "yenisafak.com",
+   "n": "Yeni Şafak",
+   "c": "TR",
+   "b": "R"
+  },
+  {
+   "d": "trtworld.com",
+   "n": "TRT World",
+   "c": "TR",
+   "b": "R",
+   "s": true
+  },
+  {
+   "d": "english.aawsat.com",
+   "n": "Asharq Al-Awsat",
+   "c": "SA",
+   "b": "LR"
+  },
+  {
+   "d": "aawsat.com",
+   "n": "Asharq Al-Awsat",
+   "c": "SA",
+   "b": "LR"
+  },
+  {
+   "d": "kdhnews.com",
+   "n": "Killeen Daily Herald",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "ottumwacourier.com",
+   "n": "Ottumwa Courier",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "jagonews24.com",
+   "n": "Jago News 24",
+   "c": "BD",
+   "b": "C"
+  },
+  {
+   "d": "businessupturn.com",
+   "n": "Business Upturn",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "sundayguardianlive.com",
+   "n": "The Sunday Guardian",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "newsable.asianetnews.com",
+   "n": "Asianet Newsable",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "tribuneindia.com",
+   "n": "The Tribune (India)",
+   "c": "IN",
+   "b": "LL"
+  },
+  {
+   "d": "rediff.com",
+   "n": "Rediff",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "nine.com.au",
+   "n": "Nine",
+   "c": "AU",
+   "b": "C"
+  },
+  {
+   "d": "brecorder.com",
+   "n": "Business Recorder",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "citizen.co.za",
+   "n": "The Citizen",
+   "c": "ZA",
+   "b": "C"
+  },
+  {
+   "d": "nbcsports.com",
+   "n": "NBC Sports",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "newsday.com",
+   "n": "Newsday",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "lastwordonsports.com",
+   "n": "Last Word On Sports",
+   "c": "CA",
+   "b": "C"
+  },
+  {
+   "d": "unb.com.bd",
+   "n": "United News of Bangladesh",
+   "c": "BD",
+   "b": "C"
+  },
+  {
+   "d": "jang.com.pk",
+   "n": "Jang",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "zaobao.com.sg",
+   "n": "Lianhe Zaobao",
+   "c": "SG",
+   "b": "C"
+  },
+  {
+   "d": "internazionale.it",
+   "n": "Internazionale",
+   "c": "IT",
+   "b": "L"
+  },
+  {
+   "d": "caracol.com.co",
+   "n": "Caracol Radio",
+   "c": "CO",
+   "b": "C"
+  },
+  {
+   "d": "noticiascaracol.com",
+   "n": "Noticias Caracol",
+   "c": "CO",
+   "b": "C"
+  },
+  {
+   "d": "ambito.com",
+   "n": "Ámbito",
+   "c": "AR",
+   "b": "C"
+  },
+  {
+   "d": "sacnilk.com",
+   "n": "Sacnilk",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "primetimer.com",
+   "n": "Primetimer",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "zoomtventertainment.com",
+   "n": "Zoom TV",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "nbclosangeles.com",
+   "n": "NBC Los Angeles",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "the-star.co.ke",
+   "n": "The Star (Kenya)",
+   "c": "KE",
+   "b": "C"
+  },
+  {
+   "d": "cnet.com",
+   "n": "CNET",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tomsguide.com",
+   "n": "Tom's Guide",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "techradar.com",
+   "n": "TechRadar",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "manchestereveningnews.co.uk",
+   "n": "Manchester Evening News",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "pcmag.com",
+   "n": "PCMag",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tweaktown.com",
+   "n": "TweakTown",
+   "c": "AU",
+   "b": "C"
+  },
+  {
+   "d": "technobezz.com",
+   "n": "Technobezz",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "ole.com.ar",
+   "n": "Olé",
+   "c": "AR",
+   "b": "C"
+  },
+  {
+   "d": "as.com",
+   "n": "Diario AS",
+   "c": "ES",
+   "b": "C"
+  },
+  {
+   "d": "hurriyet.com.tr",
+   "n": "Hürriyet",
+   "c": "TR",
+   "b": "R"
+  },
+  {
+   "d": "antena3.com",
+   "n": "Antena 3 Noticias",
+   "c": "ES",
+   "b": "LR"
+  },
+  {
+   "d": "elconfidencial.com",
+   "n": "El Confidencial",
+   "c": "ES",
+   "b": "LR"
+  },
+  {
+   "d": "onefootball.com",
+   "n": "OneFootball",
+   "c": "DE",
+   "b": "C"
+  },
+  {
+   "d": "infomoney.com.br",
+   "n": "InfoMoney",
+   "c": "BR",
+   "b": "C"
+  },
+  {
+   "d": "25newsnow.com",
+   "n": "WEEK 25 News Now",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "kltv.com",
+   "n": "KLTV",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "kalb.com",
+   "n": "KALB",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "themedialine.org",
+   "n": "The Media Line",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "news.az",
+   "n": "News.az",
+   "c": "AZ",
+   "b": "LR"
+  },
+  {
+   "d": "ibtimes.sg",
+   "n": "International Business Times Singapore",
+   "c": "SG",
+   "b": "C"
+  },
+  {
+   "d": "newskarnataka.com",
+   "n": "News Karnataka",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "english.gujaratsamachar.com",
+   "n": "Gujarat Samachar",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "dailypioneer.com",
+   "n": "The Pioneer",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "thedailyjagran.com",
+   "n": "The Daily Jagran",
+   "c": "IN",
+   "b": "LR"
+  },
+  {
+   "d": "daijiworld.com",
+   "n": "Daijiworld",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "dynamitenews.com",
+   "n": "Dynamite News",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "thevibes.com",
+   "n": "The Vibes",
+   "c": "MY",
+   "b": "C"
+  },
+  {
+   "d": "news.meaww.com",
+   "n": "MEAWW",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "openthemagazine.com",
+   "n": "Open Magazine",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "people.com",
+   "n": "People",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "telesurenglish.net",
+   "n": "teleSUR English",
+   "c": "VE",
+   "b": "L",
+   "s": true
+  },
+  {
+   "d": "kuwaittimes.com",
+   "n": "Kuwait Times",
+   "c": "KW",
+   "b": "C"
+  },
+  {
+   "d": "khaama.com",
+   "n": "Khaama Press",
+   "c": "AF",
+   "b": "C"
+  },
+  {
+   "d": "etvbharat.com",
+   "n": "ETV Bharat",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "mid-day.com",
+   "n": "Mid-Day",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "dailyexcelsior.com",
+   "n": "Daily Excelsior",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "newarab.com",
+   "n": "The New Arab",
+   "c": "GB",
+   "b": "LL"
+  },
+  {
+   "d": "mykhel.com",
+   "n": "myKhel",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "news24online.com",
+   "n": "News24",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "indiatvnews.com",
+   "n": "India TV",
+   "c": "IN",
+   "b": "R"
+  },
+  {
+   "d": "sportstiger.com",
+   "n": "SportsTiger",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "crictracker.com",
+   "n": "CricTracker",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "cricketaddictor.com",
+   "n": "Cricket Addictor",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "sportingnews.com",
+   "n": "Sporting News",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "thestatesman.com",
+   "n": "The Statesman",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "english.mathrubhumi.com",
+   "n": "Mathrubhumi",
+   "c": "IN",
+   "b": "LL"
+  },
+  {
+   "d": "sfgate.com",
+   "n": "SFGATE",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "theannapurnaexpress.com",
+   "n": "The Annapurna Express",
+   "c": "NP",
+   "b": "C"
+  },
+  {
+   "d": "bernama.com",
+   "n": "Bernama",
+   "c": "MY",
+   "b": "C",
+   "s": true
+  },
+  {
+   "d": "supersport.com",
+   "n": "SuperSport",
+   "c": "ZA",
+   "b": "C"
+  },
+  {
+   "d": "rfi.fr",
+   "n": "RFI",
+   "c": "FR",
+   "b": "C",
+   "s": true
+  },
+  {
+   "d": "thechronicle.com.au",
+   "n": "The Chronicle (Toowoomba)",
+   "c": "AU",
+   "b": "C"
+  },
+  {
+   "d": "tvcnews.tv",
+   "n": "TVC News",
+   "c": "NG",
+   "b": "LR"
+  },
+  {
+   "d": "yardbarker.com",
+   "n": "Yardbarker",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "thesun.my",
+   "n": "The Sun (Malaysia)",
+   "c": "MY",
+   "b": "C"
+  },
+  {
+   "d": "expressandstar.com",
+   "n": "Express & Star",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "tribuna.com",
+   "n": "Tribuna",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "mlb.com",
+   "n": "MLB.com",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "thescore.com",
+   "n": "theScore",
+   "c": "CA",
+   "b": "C"
+  },
+  {
+   "d": "thebiglead.com",
+   "n": "The Big Lead",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "lokmattimes.com",
+   "n": "Lokmat Times",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "wrestlezone.com",
+   "n": "WrestleZone",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "sescoops.com",
+   "n": "SEScoops",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "news9live.com",
+   "n": "News9 Live",
+   "c": "IN",
+   "b": "C"
+  },
+  {
+   "d": "thenews.com.pk",
+   "n": "The News International",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "heavy.com",
+   "n": "Heavy",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "clutchpoints.com",
+   "n": "ClutchPoints",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "univision.com",
+   "n": "Univision",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "lagaceta.com.ar",
+   "n": "La Gaceta",
+   "c": "AR",
+   "b": "C"
+  },
+  {
+   "d": "speedcafe.com",
+   "n": "Speedcafe",
+   "c": "AU",
+   "b": "C"
+  },
+  {
+   "d": "ijr.com",
+   "n": "IJR",
+   "c": "US",
+   "b": "LR"
+  },
+  {
+   "d": "theweek.in",
+   "n": "The Week (India)",
+   "c": "IN",
+   "b": "LL"
+  },
+  {
+   "d": "justjared.com",
+   "n": "Just Jared",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tmz.com",
+   "n": "TMZ",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tntsports.co.uk",
+   "n": "TNT Sports",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "livescore.com",
+   "n": "LiveScore",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "dailytelegraph.com.au",
+   "n": "The Daily Telegraph (Sydney)",
+   "c": "AU",
+   "b": "R"
+  },
+  {
+   "d": "pagesix.com",
+   "n": "Page Six",
+   "c": "US",
+   "b": "R"
+  },
+  {
+   "d": "ktla.com",
+   "n": "KTLA",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "fourfourtwo.com",
+   "n": "FourFourTwo",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "tufutbolero.com",
+   "n": "Tu Futbolero",
+   "c": "MX",
+   "b": "C"
+  },
+  {
+   "d": "firstpost.com",
+   "n": "Firstpost",
+   "c": "IN",
+   "b": "LR"
+  },
+  {
+   "d": "von.gov.ng",
+   "n": "Voice of Nigeria",
+   "c": "NG",
+   "b": "C",
+   "s": true
+  },
+  {
+   "d": "tbsnews.net",
+   "n": "The Business Standard",
+   "c": "BD",
+   "b": "C"
+  },
+  {
+   "d": "asiaone.com",
+   "n": "AsiaOne",
+   "c": "SG",
+   "b": "C"
+  },
+  {
+   "d": "athlonsports.com",
+   "n": "Athlon Sports",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "rttnews.com",
+   "n": "RTTNews",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "ladepeche.fr",
+   "n": "La Dépêche du Midi",
+   "c": "FR",
+   "b": "LL"
+  },
+  {
+   "d": "20minutes.fr",
+   "n": "20 Minutes",
+   "c": "FR",
+   "b": "C"
+  },
+  {
+   "d": "nicematin.com",
+   "n": "Nice-Matin",
+   "c": "FR",
+   "b": "LR"
+  },
+  {
+   "d": "vavel.com",
+   "n": "VAVEL",
+   "c": "ES",
+   "b": "C"
+  },
+  {
+   "d": "today.com",
+   "n": "TODAY",
+   "c": "US",
+   "b": "LL"
+  },
+  {
+   "d": "9to5toys.com",
+   "n": "9to5Toys",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "racingpost.com",
+   "n": "Racing Post",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "walesonline.co.uk",
+   "n": "WalesOnline",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "marketscreener.com",
+   "n": "MarketScreener",
+   "c": "FR",
+   "b": "C"
+  },
+  {
+   "d": "sport.sky.it",
+   "n": "Sky Sport Italia",
+   "c": "IT",
+   "b": "C"
+  },
+  {
+   "d": "tg24.sky.it",
+   "n": "Sky TG24",
+   "c": "IT",
+   "b": "C"
+  },
+  {
+   "d": "ilsussidiario.net",
+   "n": "Il Sussidiario",
+   "c": "IT",
+   "b": "LR"
+  },
+  {
+   "d": "lat.motorsport.com",
+   "n": "Motorsport.com",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "motorsport.com",
+   "n": "Motorsport.com",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "tycsports.com",
+   "n": "TyC Sports",
+   "c": "AR",
+   "b": "C"
+  },
+  {
+   "d": "rosario3.com",
+   "n": "Rosario3",
+   "c": "AR",
+   "b": "C"
+  },
+  {
+   "d": "cadenaser.com",
+   "n": "Cadena SER",
+   "c": "ES",
+   "b": "LL"
+  },
+  {
+   "d": "goodhousekeeping.com",
+   "n": "Good Housekeeping",
+   "c": "US",
+   "b": "C"
+  },
+  {
+   "d": "rainews.it",
+   "n": "RaiNews",
+   "c": "IT",
+   "b": "C",
+   "s": true
+  },
+  {
+   "d": "ilmessaggero.it",
+   "n": "Il Messaggero",
+   "c": "IT",
+   "b": "LR"
+  },
+  {
+   "d": "football.fr",
+   "n": "Football.fr",
+   "c": "FR",
+   "b": "C"
+  },
+  {
+   "d": "cricketworld.com",
+   "n": "Cricket World",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "urdupoint.com",
+   "n": "UrduPoint",
+   "c": "PK",
+   "b": "C"
+  },
+  {
+   "d": "liverpoolecho.co.uk",
+   "n": "Liverpool Echo",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "rbc.ua",
+   "n": "RBC-Ukraine",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "24tv.ua",
+   "n": "24 Kanal",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "zn.ua",
+   "n": "Dzerkalo Tyzhnia",
+   "c": "UA",
+   "b": "C"
+  },
+  {
+   "d": "laverdad.es",
+   "n": "La Verdad",
+   "c": "ES",
+   "b": "LR"
+  },
+  {
+   "d": "football365.com",
+   "n": "Football365",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "themalaysianreserve.com",
+   "n": "The Malaysian Reserve",
+   "c": "MY",
+   "b": "C"
+  },
+  {
+   "d": "bluradio.com",
+   "n": "Blu Radio",
+   "c": "CO",
+   "b": "C"
+  },
+  {
+   "d": "mustsharenews.com",
+   "n": "Must Share News",
+   "c": "SG",
+   "b": "C"
+  },
+  {
+   "d": "eldestapeweb.com",
+   "n": "El Destape",
+   "c": "AR",
+   "b": "L"
+  },
+  {
+   "d": "racingnews365.com",
+   "n": "RacingNews365",
+   "c": "NL",
+   "b": "C"
+  },
+  {
+   "d": "esportes.r7.com",
+   "n": "R7 Esportes",
+   "c": "BR",
+   "b": "LR"
+  },
+  {
+   "d": "r7.com",
+   "n": "R7",
+   "c": "BR",
+   "b": "LR"
+  },
+  {
+   "d": "planetf1.com",
+   "n": "PlanetF1",
+   "c": "GB",
+   "b": "C"
+  },
+  {
+   "d": "morgenpost.de",
+   "n": "Berliner Morgenpost",
+   "c": "DE",
+   "b": "C"
+  },
+  {
+   "d": "n-tv.de",
+   "n": "n-tv",
+   "c": "DE",
+   "b": "C"
+  },
+  {
+   "d": "darkhorizons.com",
+   "n": "Dark Horizons",
+   "c": "AU",
+   "b": "C"
+  },
+  {
+   "d": "eastleighvoice.co.ke",
+   "n": "The Eastleigh Voice",
+   "c": "KE",
+   "b": "C"
+  },
+  {
+   "d": "futbolred.com",
+   "n": "Futbolred",
+   "c": "CO",
+   "b": "C"
+  },
+  {
+   "d": "golem.de",
+   "n": "Golem",
+   "c": "DE",
+   "b": "C"
+  },
+  {
+   "d": "ntv.com.tr",
+   "n": "NTV",
+   "c": "TR",
+   "b": "LR"
+  },
+  {
+   "d": "noticiasaominuto.com",
+   "n": "Notícias ao Minuto",
+   "c": "PT",
+   "b": "C"
+  },
+  {
+   "d": "open.online",
+   "n": "Open",
+   "c": "IT",
+   "b": "C"
+  },
+  {
+   "d": "cumhuriyet.com.tr",
+   "n": "Cumhuriyet",
+   "c": "TR",
+   "b": "L"
   }
  ]
 }
