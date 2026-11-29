@@ -20,7 +20,13 @@ PERMISSIONS = [
     "android.permission.INTERNET",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.REQUEST_INSTALL_PACKAGES",
+    # Android 12+: lets the app install its OWN updates without the confirm prompt.
+    "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
 ]
+
+# Receives the result of an update install session (UpdateInstaller.kt).
+INSTALL_RECEIVER = """        <receiver android:name=".InstallReceiver" android:exported="false" />
+"""
 
 PROVIDER = """        <provider
             android:name="sk.fourq.otaupdate.OtaUpdateFileProvider"
@@ -94,6 +100,9 @@ def main() -> None:
     if "android:allowBackup" not in text:
         text = text.replace("<application", '<application\n        android:allowBackup="false"', 1)
 
+    if ".InstallReceiver" not in text:
+        text = text.replace("</application>", INSTALL_RECEIVER + "    </application>", 1)
+
     if "OtaUpdateFileProvider" not in text and not plugin_declares_provider():
         text = text.replace("</application>", PROVIDER + "    </application>", 1)
         RES_XML.mkdir(parents=True, exist_ok=True)
@@ -117,6 +126,7 @@ MAIN_ACTIVITY_BODY = """class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         GenAiBridge.register(this, flutterEngine)
+        UpdateInstaller.register(this, flutterEngine)
     }
 }
 """

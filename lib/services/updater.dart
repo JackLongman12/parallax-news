@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -19,7 +21,7 @@ class UpdateInfo {
 
 class UpdateProgress {
   UpdateProgress(this.stage, {this.percent, this.error});
-  final String stage; // downloading | installing | error
+  final String stage; // downloading | installing | confirm | error
   final int? percent;
   final String? error;
 }
@@ -201,21 +203,85 @@ class Updater {
     return freed;
   }
 
+  static const _installer = MethodChannel('parallax/installer');
+
+  /// Downloads the update and installs it through Android's package installer.
+  /// On Android 12+ the app updates itself without the confirm prompt (Android
+  /// closes the app to swap it); otherwise Android shows its one-tap prompt.
+  /// Falls back to the old ota_update path if the native installer is missing.
   static Stream<UpdateProgress> install(UpdateInfo info) {
-    unawaited(cleanOldApks(keep: 'parallax_news_${info.build}.apk'));
+    final name = 'parallax_news_${info.build}.apk';
+    unawaited(cleanOldApks(keep: name));
     final controller = StreamController<UpdateProgress>();
+    () async {
+      try {
+        final dir = await getApplicationSupportDirectory();
+        final file = File('${dir.path}/$name');
+        await _download(info.url, file, (pct) => controller.add(UpdateProgress('downloading', percent: pct)));
+        _installer.setMethodCallHandler((call) async {
+          if (call.method != 'result' || controller.isClosed) return;
+          final args = Map<String, Object?>.from(call.arguments as Map);
+          final status = args['status'] as int? ?? 1;
+          final msg = (args['message'] as String? ?? '').trim();
+          if (status == -1) {
+            controller.add(UpdateProgress('confirm'));
+          } else if (status != 0) {
+            controller.add(UpdateProgress('error', error: msg.isEmpty ? 'install failed ($status)' : msg));
+            await controller.close();
+          }
+        });
+        controller.add(UpdateProgress('installing'));
+        await _installer.invokeMethod('install', {'path': file.path, 'sha256': info.sha256});
+      } on MissingPluginException {
+        await _legacy(info, name, controller);
+      } catch (err) {
+        if (kDebugMode) debugPrint('update failed: $err');
+        if (!controller.isClosed) {
+          controller.add(UpdateProgress('error', error: err is PlatformException ? (err.message ?? err.code) : '$err'));
+          await controller.close();
+        }
+      }
+    }();
+    return controller.stream;
+  }
+
+  /// Streams the APK to [file] (HTTPS, allow-listed host), reporting percent.
+  static Future<void> _download(String url, File file, void Function(int?) progress) async {
+    final client = http.Client();
     try {
-      final stream = OtaUpdate().execute(
-        info.url,
-        destinationFilename: 'parallax_news_${info.build}.apk',
-        sha256checksum: info.sha256,
-      );
-      stream.listen(
+      final req = http.Request('GET', Uri.parse(url))..headers['User-Agent'] = Net.userAgent;
+      final res = await client.send(req).timeout(const Duration(seconds: 30));
+      if (res.statusCode != 200) throw StateError('download failed (HTTP ${res.statusCode})');
+      if (!_allowed(res.request?.url.toString() ?? url)) throw StateError('APK host not allowed');
+      final total = res.contentLength;
+      final sink = file.openWrite();
+      var got = 0;
+      int? last;
+      try {
+        await for (final chunk in res.stream.timeout(const Duration(seconds: 60))) {
+          sink.add(chunk);
+          got += chunk.length;
+          final pct = total == null || total == 0 ? null : (got * 100 ~/ total);
+          if (pct != last) progress(last = pct);
+        }
+      } finally {
+        await sink.close();
+      }
+      if (total != null && got != total) throw StateError('download incomplete');
+    } finally {
+      client.close();
+    }
+  }
+
+  /// Old path: ota_update downloads and opens Android's install prompt.
+  static Future<void> _legacy(UpdateInfo info, String name, StreamController<UpdateProgress> controller) async {
+    try {
+      OtaUpdate().execute(info.url, destinationFilename: name, sha256checksum: info.sha256).listen(
         (OtaEvent e) {
           if (e.status == OtaStatus.DOWNLOADING) {
             controller.add(UpdateProgress('downloading', percent: int.tryParse(e.value ?? '')));
           } else if (e.status == OtaStatus.INSTALLING) {
-            controller.add(UpdateProgress('installing'));
+            controller.add(UpdateProgress('confirm'));
           } else {
             controller.add(UpdateProgress('error', error: '${e.status.name} ${e.value ?? ''}'.trim()));
           }
@@ -227,10 +293,8 @@ class Updater {
         onDone: controller.close,
       );
     } catch (err) {
-      if (kDebugMode) debugPrint('update failed: $err');
       controller.add(UpdateProgress('error', error: err.toString()));
-      controller.close();
+      await controller.close();
     }
-    return controller.stream;
   }
 }

@@ -63,7 +63,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
     Updater.install(widget.info).listen((p) {
       if (!mounted) return;
       setState(() => _p = p);
-      if (p.stage == 'installing') Navigator.of(context).maybePop();
+      if (p.stage == 'confirm') Navigator.of(context).maybePop();
     });
   }
 
@@ -81,9 +81,13 @@ class _UpdateDialogState extends State<_UpdateDialog> {
         if (err)
           Text('Update failed: ${p!.error}\n\nIf asked, allow "Install unknown apps" for Parallax News, then try again from Settings.')
         else ...[
-          LinearProgressIndicator(value: p?.percent == null ? null : p!.percent! / 100),
+          LinearProgressIndicator(value: p?.stage != 'downloading' || p?.percent == null ? null : p!.percent! / 100),
           const SizedBox(height: 8),
-          Text(p?.percent == null ? 'Starting download…' : 'Downloading ${p!.percent}%'),
+          Text(switch (p?.stage) {
+            'installing' => 'Installing… Parallax will close for a moment. Open it again to use the new version.',
+            'downloading' when p?.percent != null => 'Downloading ${p!.percent}%',
+            _ => 'Starting download…',
+          }),
         ],
       ]),
       actions: [
