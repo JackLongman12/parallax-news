@@ -7,7 +7,6 @@ import '../../data/geo.dart';
 import '../../state/app_state.dart';
 import '../../services/crash_reporter.dart';
 import '../../services/crawler_feed.dart';
-import '../../services/on_device_ai.dart';
 import '../../services/provider_health.dart';
 import '../../services/updater.dart';
 import '../theme.dart';
@@ -109,7 +108,6 @@ class SettingsScreen extends StatelessWidget {
             trailing: TextButton(onPressed: () => checkForUpdate(context, manual: true), child: const Text('Check now')),
           ),
         ),
-        const _AiStatusTile(),
         const _CrashToggle(),
         ListTile(
           leading: const Icon(Icons.info_outline_rounded),
@@ -328,39 +326,5 @@ class _AboutScreen extends StatelessWidget {
                 'Headlines link to their publishers.',
           ),
         ]),
-      );
-}
-
-
-/// On-device AI status, checked once each time Settings opens.
-class _AiStatusTile extends StatefulWidget {
-  const _AiStatusTile();
-
-  @override
-  State<_AiStatusTile> createState() => _AiStatusTileState();
-}
-
-class _AiStatusTileState extends State<_AiStatusTile> {
-  final Future<AiStatus> _status = OnDeviceAi.status();
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder<AiStatus>(
-        future: _status,
-        builder: (_, snap) {
-          final text = switch (snap.data) {
-            null => 'Checking…',
-            AiStatus.available => 'Ready. Open any story and tap "Summarise this story".',
-            AiStatus.downloadable => 'Needs a one-time model download. Open a story and tap "Summarise this story".',
-            AiStatus.downloading => 'Downloading the model. Try again in a few minutes.',
-            AiStatus.unavailable =>
-              'Not available. ${OnDeviceAi.advice}\n\nPhone says: ${OnDeviceAi.detail ?? 'Gemini Nano is not set up'}',
-          };
-          return ListTile(
-            leading: const Icon(Icons.auto_awesome_rounded),
-            title: const Text('On-device AI'),
-            subtitle: Text(text),
-            isThreeLine: true,
-          );
-        },
       );
 }

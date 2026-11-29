@@ -7,8 +7,6 @@ import '../../models/article.dart';
 import '../../models/bias.dart';
 import '../../models/story.dart';
 import '../../services/cover_images.dart';
-import '../../services/ai_briefing.dart';
-import '../../services/on_device_ai.dart';
 import '../../services/summarizer.dart';
 import 'insights.dart';
 import '../../state/app_state.dart';
@@ -120,7 +118,7 @@ class _StoryScreenState extends State<StoryScreen> {
                     ),
                   ],
                   const SizedBox(height: 14),
-                  AiTldr(story: story, fallback: _summary),
+                  SummaryCard(summary: _summary),
                   const SizedBox(height: 14),
                   CoverageFacts(story: story),
                 ]),
@@ -244,21 +242,12 @@ class _TabHeader extends SliverPersistentHeaderDelegate {
 /// TL;DR: extracted (never generated) key points, each attributed to its
 /// outlet, plus how each side of the spectrum headlined the story.
 class SummaryCard extends StatelessWidget {
-  const SummaryCard({super.key, required this.summary, this.ai, this.aiDone = false, this.note});
+  const SummaryCard({super.key, required this.summary});
   final StorySummary summary;
-
-  /// The on-device AI part (summary, progress or button), shown first.
-  final Widget? ai;
-
-  /// True when [ai] holds a finished summary: the extracted points are then left out.
-  final bool aiDone;
-
-  /// A short line under the summary (why the AI could not run, etc.).
-  final String? note;
 
   @override
   Widget build(BuildContext context) {
-    if (summary.isEmpty && ai == null) return const SizedBox.shrink();
+    if (summary.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
     Widget sourceTag(Article a) {
       final b = a.source?.bias ?? Bias.unrated;
@@ -277,19 +266,11 @@ class SummaryCard extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(aiDone ? Icons.auto_awesome_rounded : Icons.notes_rounded, size: 18, color: Brand.purple),
+          const Icon(Icons.notes_rounded, size: 18, color: Brand.purple),
           const SizedBox(width: 6),
           Text('TL;DR', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900)),
-          const Spacer(),
-          if (aiDone) Text('AI · on this phone', style: theme.textTheme.labelSmall),
         ]),
         const SizedBox(height: 8),
-        if (ai != null) ...[ai!, const SizedBox(height: 8)],
-        if (note != null) ...[
-          Text(note!, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
-        ],
-        if (!aiDone)
         for (final p in summary.points)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -299,7 +280,7 @@ class SummaryCard extends StatelessWidget {
             ]),
           ),
         if (framing.length >= 2) ...[
-          if (aiDone || summary.points.isNotEmpty) const Divider(),
+          if (summary.points.isNotEmpty) const Divider(),
           Text('How each side headlined it', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
           for (final f in framing)
@@ -323,172 +304,10 @@ class SummaryCard extends StatelessWidget {
             ),
         ],
         const SizedBox(height: 4),
-        Text(
-            aiDone
-                ? 'Written by Gemini Nano on your phone from ${summary.outlets} outlets\' own text. Nothing is sent '
-                    'away. It can still get details wrong, so check the coverage below.'
-                : 'Auto-extracted from ${summary.outlets} outlets — quotes their own words, never rewritten. '
-                    'Read the full coverage below for every detail.',
+        Text('Auto-extracted from ${summary.outlets} outlets — quotes their own words, never rewritten. '
+            'Read the full coverage below for every detail.',
             style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
       ]),
-    );
-  }
-}
-
-/// The story's one TL;DR card: a detailed Gemini Nano summary written on this
-/// phone, or the extracted key points when the AI can't run.
-class AiTldr extends StatefulWidget {
-  const AiTldr({super.key, required this.story, required this.fallback});
-  final Story story;
-  final StorySummary fallback;
-
-  @override
-  State<AiTldr> createState() => _AiTldrState();
-}
-
-class _AiTldrState extends State<AiTldr> {
-  bool _busy = false;
-  String? _text;
-  int _removed = 0; // AI sentences dropped because the coverage doesn't support them
-  int _outlets = 0;
-  (int, int)? _progress; // (done, total) Nano calls while reading the sources
-  String? _note;
-  late Future<AiStatus> _status = OnDeviceAi.status();
-
-  @override
-  void initState() {
-    super.initState();
-    _start();
-  }
-
-  Future<void> _start() async {
-    final have = await AiBriefing.cached(widget.story);
-    if (!mounted) return;
-    if (have != null) {
-      setState(() => _show(have));
-      return;
-    }
-    // Write it straight away when the model is ready; no tap needed.
-    final s = await _status;
-    if (mounted && s == AiStatus.available && _text == null && !_busy && AiBriefing.enoughText(widget.story)) _run();
-  }
-
-  void _show(AiSummary r) {
-    _text = r.text;
-    _removed = r.removed;
-    _outlets = r.outlets;
-  }
-
-  Future<void> _run() async {
-    if (!AiBriefing.enoughText(widget.story)) {
-      setState(() => _note = 'Not enough coverage text yet for an AI summary.');
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _note = null;
-      _progress = null;
-    });
-    final r = await AiBriefing.build(widget.story, progress: (done, total) {
-      if (mounted) setState(() => _progress = (done, total));
-    });
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      if (r != null) {
-        _show(r);
-      } else {
-        _note = 'AI summary failed: ${OnDeviceAi.detail ?? 'it did not match the coverage closely enough'}';
-        _status = OnDeviceAi.status();
-      }
-    });
-  }
-
-  Widget _rendered(ThemeData theme) {
-    final children = <Widget>[];
-    for (var line in _text!.split('\n')) {
-      line = line.replaceAll('**', '').trim();
-      if (line.isEmpty) continue;
-      final bullet = RegExp(r'^[-•*]\s+').hasMatch(line);
-      if (bullet) {
-        line = line.replaceFirst(RegExp(r'^[-•*]\s+'), '');
-        final differs = line.toLowerCase().startsWith('coverage differs:');
-        children.add(Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('•  ', style: TextStyle(fontWeight: FontWeight.w900, color: differs ? Brand.purple : null)),
-            Expanded(
-              child: differs
-                  ? Text.rich(TextSpan(children: [
-                      const TextSpan(text: 'Coverage differs: ', style: TextStyle(fontWeight: FontWeight.w800)),
-                      TextSpan(text: line.substring('coverage differs:'.length).trim()),
-                    ]))
-                  : Text(line, style: const TextStyle(height: 1.35)),
-            ),
-          ]),
-        ));
-      } else {
-        line = line.replaceFirst(RegExp(r'^overview:\s*', caseSensitive: false), '');
-        children.add(Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Text(line, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, height: 1.35)),
-        ));
-      }
-    }
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: children);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return FutureBuilder<AiStatus>(
-      future: _status,
-      builder: (context, snap) {
-        final status = snap.data;
-        final android = OnDeviceAi.supportedPlatform;
-        Widget? ai;
-        String? note = _note;
-        if (_text != null) {
-          ai = _rendered(theme);
-        } else if (_busy) {
-          final pr = _progress;
-          final n = AiBriefing.lines(widget.story).length;
-          ai = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(
-                pr == null || pr.$2 <= 1
-                    ? 'Reading $n sources and writing a detailed summary on your phone…'
-                    : pr.$1 < pr.$2 - 1
-                        ? 'Reading $n sources on your phone (part ${pr.$1 + 1} of ${pr.$2 - 1})…'
-                        : 'Writing the summary from all $n sources…',
-                style: theme.textTheme.bodySmall),
-            const SizedBox(height: 6),
-            LinearProgressIndicator(minHeight: 3, value: pr == null || pr.$2 <= 1 ? null : (pr.$1 + 0.5) / pr.$2),
-          ]);
-        } else if (android && (status == AiStatus.downloadable || status == AiStatus.downloading ||
-            (status == AiStatus.available && _note != null))) {
-          final downloading = status == AiStatus.downloading;
-          ai = Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              onPressed: downloading ? null : _run,
-              icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-              label: Text(downloading
-                  ? 'AI model downloading…'
-                  : status == AiStatus.downloadable
-                      ? 'Download the AI model and summarise'
-                      : 'Try the AI summary again'),
-            ),
-          );
-        } else if (android && status == AiStatus.unavailable && note == null) {
-          note = 'AI summary not available on this phone (${OnDeviceAi.detail ?? 'Gemini Nano is not set up'}). '
-              'Showing key points from the coverage instead.';
-        }
-        if (_text != null && _removed > 0) {
-          note = 'Built from $_outlets sources. Removed $_removed AI sentence${_removed == 1 ? '' : 's'} with '
-              'details (dates, numbers or names) that are not in the coverage.';
-        }
-        return SummaryCard(summary: widget.fallback, ai: ai, aiDone: _text != null, note: note);
-      },
     );
   }
 }

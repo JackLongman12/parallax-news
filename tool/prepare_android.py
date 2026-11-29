@@ -119,13 +119,11 @@ def main() -> None:
     print("AndroidManifest.xml patched")
     patch_main_activity()
     patch_gradle()
-    patch_genai()
 
 
 MAIN_ACTIVITY_BODY = """class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        GenAiBridge.register(this, flutterEngine)
         UpdateInstaller.register(this, flutterEngine)
     }
 }
@@ -133,13 +131,13 @@ MAIN_ACTIVITY_BODY = """class MainActivity : FlutterActivity() {
 
 
 def patch_main_activity() -> None:
-    """Register the on-device AI channel (GenAiBridge.kt is copied by add_widgets)."""
+    """Register the self-update channel (UpdateInstaller.kt is copied by add_widgets)."""
     found = list((ROOT / "android/app/src/main/kotlin").rglob("MainActivity.kt"))
     if not found:
         sys.exit("MainActivity.kt not found")
     kt = found[0]
     text = kt.read_text(encoding="utf-8")
-    if "GenAiBridge.register" in text:
+    if "UpdateInstaller.register" in text:
         return
     text, n = re.subn(r"class MainActivity\s*:\s*FlutterActivity\(\)\s*(\{\s*\})?\s*", MAIN_ACTIVITY_BODY, text, count=1)
     if n != 1:
@@ -148,46 +146,7 @@ def patch_main_activity() -> None:
     if imports not in text:
         text = text.replace("import io.flutter.embedding.android.FlutterActivity\n", "import io.flutter.embedding.android.FlutterActivity\n" + imports, 1)
     kt.write_text(text, encoding="utf-8")
-    print("MainActivity.kt patched (GenAiBridge)")
-
-
-def patch_genai() -> None:
-    """ML Kit GenAI Prompt API (Gemini Nano) needs API 26+ and the ML Kit dependency."""
-    kts = ROOT / "android/app/build.gradle.kts"
-    groovy = ROOT / "android/app/build.gradle"
-    gradle = kts if kts.exists() else groovy
-    text = gradle.read_text(encoding="utf-8")
-    if "genai-prompt" in text:
-        return
-    if gradle == kts:
-        text = re.sub(r"minSdk\s*=\s*[^\n]+", "minSdk = 26", text, count=1)
-        text += '\ndependencies {\n    implementation("com.google.mlkit:genai-prompt:1.0.0-beta4")\n}\n'
-    else:
-        text = re.sub(r"minSdk(Version)?\s+[^\n]+", "minSdkVersion 26", text, count=1)
-        text += "\ndependencies {\n    implementation 'com.google.mlkit:genai-prompt:1.0.0-beta4'\n}\n"
-    if "minSdk" not in text:
-        sys.exit("could not find minSdk in " + str(gradle))
-    gradle.write_text(text, encoding="utf-8")
-    print(f"{gradle.name} patched (ML Kit GenAI Prompt, minSdk 26)")
-    # Release builds run R8, which strips/renames classes ML Kit GenAI and AICore look up
-    # at runtime (a NullPointerException on the phone). Flutter's Gradle plugin picks up
-    # android/app/proguard-rules.pro automatically.
-    rules = gradle.parent / "proguard-rules.pro"
-    keep = (
-        "-keep class com.google.mlkit.genai.** { *; }\n"
-        "-keep class com.google.ai.edge.aicore.** { *; }\n"
-        "-keep class com.google.android.apps.aicore.** { *; }\n"
-        "-keep class com.google.mlkit.common.** { *; }\n"
-        "-keep class com.google.android.gms.internal.mlkit_genai** { *; }\n"
-        "-keep class com.google.android.gms.common.** { *; }\n"
-        "-keep class com.parallaxnews.parallax_news.GenAiBridge { *; }\n"
-        "-dontwarn com.google.mlkit.genai.**\n"
-        "-dontwarn com.google.ai.edge.aicore.**\n"
-    )
-    old = rules.read_text(encoding="utf-8") if rules.exists() else ""
-    if "com.google.mlkit.genai" not in old:
-        rules.write_text(old + "\n" + keep, encoding="utf-8")
-        print("proguard-rules.pro: keep ML Kit GenAI / AICore")
+    print("MainActivity.kt patched (UpdateInstaller)")
 
 
 WIDGET_RECEIVER = """        <receiver android:name=".{cls}" android:exported="false" android:label="@string/{label}">
