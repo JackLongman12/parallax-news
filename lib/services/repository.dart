@@ -673,7 +673,7 @@ class NewsRepository {
   Future<List<Story>> related(Story s, InterestProfile profile, {int limit = 12}) async {
     if (!offline && s.category != Category.general && s.category != Category.local) {
       try {
-        await topic(s.category).timeout(const Duration(seconds: 12));
+        await topic(s.category).timeout(const Duration(seconds: 4)); // show related fast; cached news is enough
       } catch (_) {}
     }
     final toks = TextTokens.stemSet(s.title);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show File, gzip;
+import 'dart:isolate';
 
 import 'package:path_provider/path_provider.dart';
 
@@ -48,13 +49,20 @@ class CrawlerFeed {
     Object? fail;
     for (final source in [if (workerUrl.startsWith('https://')) 'Cloudflare', 'GitHub']) {
       try {
-        final text = source == 'Cloudflare'
-            ? await Net.getText('$workerUrl/feed', useCache: false, timeout: const Duration(seconds: 12))
-            : utf8.decode(gzip.decode(await Net.getBytes(githubUrl, timeout: const Duration(seconds: 15))),
-                allowMalformed: true);
-        if (_use(text, source)) {
-          unawaited(_save(text));
-          return _stories!;
+        // Unzipping and parsing ~1.5 MB of JSON runs on a background isolate,
+        // so the feed keeps scrolling smoothly while it loads.
+        if (source == 'Cloudflare') {
+          final text = await Net.getText('$workerUrl/feed', useCache: false, timeout: const Duration(seconds: 12));
+          if (await _use(text: text, source: source)) {
+            unawaited(_save(await Isolate.run(() => gzip.encode(utf8.encode(text)))));
+            return _stories!;
+          }
+        } else {
+          final gz = await Net.getBytes(githubUrl, timeout: const Duration(seconds: 15));
+          if (await _use(gz: gz, source: source)) {
+            unawaited(_save(gz));
+            return _stories!;
+          }
         }
         fail = const FormatException('empty feed');
       } catch (e) {
@@ -63,7 +71,7 @@ class CrawlerFeed {
     }
     if (_stories == null) {
       final saved = await _load();
-      if (saved != null && _use(saved, 'saved copy')) {
+      if (saved != null && await _use(gz: saved, source: 'saved copy')) {
         lastError = 'offline, showing the last saved feed';
         return _stories!;
       }
@@ -74,12 +82,10 @@ class CrawlerFeed {
 
   static String _via = 'GitHub';
 
-  static bool _use(String text, String source) {
-    final json = jsonDecode(text);
-    final list = parse(json);
+  static Future<bool> _use({String? text, List<int>? gz, required String source}) async {
+    final (list, at) = await Isolate.run(() => _decode(text, gz));
     if (list.isEmpty) return false;
-    final at = json is Map ? json['at'] : null;
-    builtAt = at is int ? DateTime.fromMillisecondsSinceEpoch(at * 1000) : null;
+    builtAt = at != null ? DateTime.fromMillisecondsSinceEpoch(at * 1000) : null;
     _stories = list;
     _at = DateTime.now();
     _via = source;
@@ -96,17 +102,24 @@ class CrawlerFeed {
     }
   }
 
-  static Future<void> _save(String text) async {
+  /// Runs on a background isolate: unzip (if needed), decode and parse.
+  static (List<Story>, int?) _decode(String? text, List<int>? gz) {
+    final json = jsonDecode(text ?? utf8.decode(gzip.decode(gz!), allowMalformed: true));
+    final at = json is Map ? json['at'] : null;
+    return (parse(json), at is int ? at : null);
+  }
+
+  static Future<void> _save(List<int> gz) async {
     try {
-      await (await _file())?.writeAsBytes(gzip.encode(utf8.encode(text)), flush: true);
+      await (await _file())?.writeAsBytes(gz, flush: true);
     } catch (_) {}
   }
 
-  static Future<String?> _load() async {
+  static Future<List<int>?> _load() async {
     try {
       final f = await _file();
       if (f == null || !await f.exists()) return null;
-      return utf8.decode(gzip.decode(await f.readAsBytes()), allowMalformed: true);
+      return await f.readAsBytes();
     } catch (_) {
       return null;
     }
