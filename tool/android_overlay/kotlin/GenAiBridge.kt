@@ -95,7 +95,8 @@ object GenAiBridge {
     private fun generate(m: GenerativeModelFutures, prompt: String, result: MethodChannel.Result) {
         val request = try {
             generateContentRequest(TextPart(prompt)) {
-                temperature = 0.2f
+                temperature = 0f // most literal, least inventive
+                topK = 1
                 maxOutputTokens = MAX_OUT
             }
         } catch (e: Throwable) {

@@ -7,6 +7,7 @@ import '../../models/article.dart';
 import '../../models/bias.dart';
 import '../../models/story.dart';
 import '../../services/cover_images.dart';
+import '../../services/ai_briefing.dart';
 import '../../services/on_device_ai.dart';
 import '../../services/summarizer.dart';
 import 'insights.dart';
@@ -346,76 +347,60 @@ class AiTldr extends StatefulWidget {
 }
 
 class _AiTldrState extends State<AiTldr> {
-  static const _minChars = 300; // below this there is nothing to summarise
-  static const _perArticle = 700; // keeps one long article from crowding out the rest
-  static const _maxInput = 7500; // leaves room for a long answer in Nano's ~4000-token window
   bool _busy = false;
   String? _text;
+  int _removed = 0; // AI sentences dropped because the coverage doesn't support them
+  int _outlets = 0;
+  (int, int)? _progress; // (done, total) Nano calls while reading the sources
   String? _note;
   late Future<AiStatus> _status = OnDeviceAi.status();
-
-  String get _key => '${widget.story.id}:${widget.story.articles.length}';
 
   @override
   void initState() {
     super.initState();
-    _text = OnDeviceAi.cached(_key);
-    // Write it straight away when the model is ready; no tap needed.
-    _status.then((s) {
-      if (mounted && s == AiStatus.available && _text == null && !_busy && _input().length >= _minChars) _run();
-    });
+    _start();
   }
 
-  /// One line per outlet: name, lean, headline and its description. Rated and
-  /// more detailed articles first, so the best material fits the window.
-  String _input() {
-    final seen = <String>{};
-    final arts = [
-      for (final a in widget.story.articles)
-        if (seen.add(a.title.toLowerCase().trim())) a
-    ]..sort((a, b) => b.snippet.length.compareTo(a.snippet.length));
-    final buf = StringBuffer();
-    for (final a in arts) {
-      final bias = a.source?.bias ?? Bias.unrated;
-      final lean = bias == Bias.unrated ? '' : ', ${bias.label}';
-      var body = a.snippet.trim();
-      if (body.length > _perArticle) body = '${body.substring(0, _perArticle)}…';
-      final line = '[${a.sourceName}$lean] ${a.title}${body.isEmpty ? '' : ' — $body'}\n';
-      if (buf.length + line.length > _maxInput) break;
-      buf.write(line);
+  Future<void> _start() async {
+    final have = await AiBriefing.cached(widget.story);
+    if (!mounted) return;
+    if (have != null) {
+      setState(() => _show(have));
+      return;
     }
-    return buf.toString().trim();
+    // Write it straight away when the model is ready; no tap needed.
+    final s = await _status;
+    if (mounted && s == AiStatus.available && _text == null && !_busy && AiBriefing.enoughText(widget.story)) _run();
   }
 
-  static const _prompt = 'You are writing a detailed news briefing for a reader who wants the full picture, '
-      'not a one-liner. Use ONLY facts stated in the coverage below.\n\n'
-      'Write:\n'
-      'Overview: 2 to 3 sentences on what happened, who is involved, and why it matters.\n'
-      'Then 5 to 7 bullet points. Start each with "- ". Each bullet is one or two complete sentences with '
-      'concrete specifics: names, roles, places, dates, numbers, amounts, what people said, the background '
-      'that led here, and what happens next.\n'
-      'If outlets disagree or stress different things, end with a bullet that starts with '
-      '"- Coverage differs:" and say how, naming the outlets.\n'
-      'Do not invent facts, add opinions, use markdown bold, or write a title.\n\n'
-      'Coverage (one line per outlet, with its political lean where known):\n';
+  void _show(AiSummary r) {
+    _text = r.text;
+    _removed = r.removed;
+    _outlets = r.outlets;
+  }
 
   Future<void> _run() async {
-    final text = _input();
-    if (text.length < _minChars) {
+    if (!AiBriefing.enoughText(widget.story)) {
       setState(() => _note = 'Not enough coverage text yet for an AI summary.');
       return;
     }
     setState(() {
       _busy = true;
       _note = null;
+      _progress = null;
     });
-    final out = await OnDeviceAi.summarize(text, prompt: _prompt, key: _key);
+    final r = await AiBriefing.build(widget.story, progress: (done, total) {
+      if (mounted) setState(() => _progress = (done, total));
+    });
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _text = out;
-      _note = out == null ? 'AI summary failed: ${OnDeviceAi.detail ?? 'unknown error'}' : null;
-      if (out == null) _status = OnDeviceAi.status();
+      if (r != null) {
+        _show(r);
+      } else {
+        _note = 'AI summary failed: ${OnDeviceAi.detail ?? 'it did not match the coverage closely enough'}';
+        _status = OnDeviceAi.status();
+      }
     });
   }
 
@@ -466,10 +451,18 @@ class _AiTldrState extends State<AiTldr> {
         if (_text != null) {
           ai = _rendered(theme);
         } else if (_busy) {
+          final pr = _progress;
+          final n = AiBriefing.lines(widget.story).length;
           ai = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Writing a detailed summary on your phone…', style: theme.textTheme.bodySmall),
+            Text(
+                pr == null || pr.$2 <= 1
+                    ? 'Reading $n sources and writing a detailed summary on your phone…'
+                    : pr.$1 < pr.$2 - 1
+                        ? 'Reading $n sources on your phone (part ${pr.$1 + 1} of ${pr.$2 - 1})…'
+                        : 'Writing the summary from all $n sources…',
+                style: theme.textTheme.bodySmall),
             const SizedBox(height: 6),
-            const LinearProgressIndicator(minHeight: 3),
+            LinearProgressIndicator(minHeight: 3, value: pr == null || pr.$2 <= 1 ? null : (pr.$1 + 0.5) / pr.$2),
           ]);
         } else if (android && (status == AiStatus.downloadable || status == AiStatus.downloading ||
             (status == AiStatus.available && _note != null))) {
@@ -489,6 +482,10 @@ class _AiTldrState extends State<AiTldr> {
         } else if (android && status == AiStatus.unavailable && note == null) {
           note = 'AI summary not available on this phone (${OnDeviceAi.detail ?? 'Gemini Nano is not set up'}). '
               'Showing key points from the coverage instead.';
+        }
+        if (_text != null && _removed > 0) {
+          note = 'Built from $_outlets sources. Removed $_removed AI sentence${_removed == 1 ? '' : 's'} with '
+              'details (dates, numbers or names) that are not in the coverage.';
         }
         return SummaryCard(summary: widget.fallback, ai: ai, aiDone: _text != null, note: note);
       },

@@ -7,6 +7,7 @@ import '../../data/subtopics.dart';
 import '../../models/bias.dart';
 import '../../models/category.dart';
 import '../../models/story.dart';
+import '../../services/ai_briefing.dart';
 import '../../services/cover_images.dart';
 import '../../services/curator.dart';
 import '../../services/repository.dart';
@@ -104,6 +105,8 @@ class _ForYouScreenState extends State<ForYouScreen> {
           yield kept;
         }
         if (last != null && last.isNotEmpty) {
+          // Write on-device AI summaries for the top stories while the app is open.
+          AiBriefing.prefetch(last);
           app.saveSnapshot(last);
           unawaited(HomeWidgets.publish(last));
         }
