@@ -26,7 +26,8 @@ import java.util.concurrent.Executor
  */
 object GenAiBridge {
     private const val CHANNEL = "parallax/genai"
-    private const val MAX_CHARS = 9000 // leaves room for the prompt inside the ~4000-token window
+    private const val MAX_CHARS = 8000 // input; leaves room for a long answer in the ~4000-token window
+    private const val MAX_OUT = 700 // tokens: an overview plus 5-7 detailed bullets
     private val main = Handler(Looper.getMainLooper())
     private val onMain = Executor { r -> main.post(r) }
     private var model: GenerativeModelFutures? = null
@@ -53,15 +54,17 @@ object GenAiBridge {
                 }
                 "summarize" -> {
                     val text = (call.argument<String>("text") ?: "").take(MAX_CHARS)
-                    val bullets = (call.argument<Int>("bullets") ?: 3).coerceIn(1, 3)
-                    summarize(text, bullets, result)
+                    val prompt = call.argument<String>("prompt")
+                        ?: "Summarize the news coverage below in detail, in 5 to 7 bullet points starting with \"- \". " +
+                        "Use only facts stated in the text.\n\nCoverage:\n"
+                    summarize(prompt + text, result)
                 }
                 else -> result.notImplemented()
             }
         }
     }
 
-    private fun summarize(text: String, bullets: Int, result: MethodChannel.Result) {
+    private fun summarize(prompt: String, result: MethodChannel.Result) {
         val m = try {
             model()
         } catch (e: Throwable) {
@@ -70,10 +73,10 @@ object GenAiBridge {
         }
         whenDone(m.checkStatus(), { code ->
             when (code) {
-                FeatureStatus.AVAILABLE -> generate(m, text, bullets, result)
+                FeatureStatus.AVAILABLE -> generate(m, prompt, result)
                 FeatureStatus.DOWNLOADABLE -> m.download(object : DownloadCallback {
                     override fun onDownloadCompleted() {
-                        main.post { generate(m, text, bullets, result) }
+                        main.post { generate(m, prompt, result) }
                     }
                     override fun onDownloadFailed(e: GenAiException) {
                         main.post { result.error("unavailable", reason(e), null) }
@@ -84,18 +87,16 @@ object GenAiBridge {
                 FeatureStatus.DOWNLOADING -> result.error("downloading", "The model is still downloading.", null)
                 // AICore sometimes reports UNAVAILABLE before its config has synced; try anyway,
                 // the real AICore error (with its code) comes back if it truly can't run.
-                else -> generate(m, text, bullets, result)
+                else -> generate(m, prompt, result)
             }
         }, { e -> result.error("unavailable", reason(e), null) })
     }
 
-    private fun generate(m: GenerativeModelFutures, text: String, bullets: Int, result: MethodChannel.Result) {
-        val prompt = "Summarize the news coverage below in exactly $bullets short bullet points. " +
-            "Start each bullet with \"- \". Use only facts stated in the text. " +
-            "Do not add opinions, guesses or a title.\n\nCoverage:\n$text"
+    private fun generate(m: GenerativeModelFutures, prompt: String, result: MethodChannel.Result) {
         val request = try {
             generateContentRequest(TextPart(prompt)) {
                 temperature = 0.2f
+                maxOutputTokens = MAX_OUT
             }
         } catch (e: Throwable) {
             result.error("failed", reason(e), null)

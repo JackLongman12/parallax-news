@@ -14,8 +14,8 @@ class OnDeviceAi {
 
   /// Summaries already written this session, by story (and its size, so a
   /// story that gained outlets gets a fresh summary).
-  static final Map<String, List<String>> _cache = {};
-  static List<String>? cached(String key) => _cache[key];
+  static final Map<String, String> _cache = {};
+  static String? cached(String key) => _cache[key];
 
   /// Why the last check did not return "available" (shown to the user).
   static String? detail;
@@ -66,26 +66,22 @@ class OnDeviceAi {
     }
   }
 
-  /// Returns up to [bullets] short bullet lines, or null if it could not run
-  /// (the reason is then in [detail]).
-  static Future<List<String>?> summarize(String text, {int bullets = 3, String? key}) async {
+  /// Runs [prompt] followed by [text] on Gemini Nano and returns its reply,
+  /// or null if it could not run (the reason is then in [detail]).
+  static Future<String?> summarize(String text, {required String prompt, String? key}) async {
     if (key != null && _cache[key] != null) return _cache[key];
     try {
-      final out = await _channel.invokeMethod<String>('summarize', {'text': text, 'bullets': bullets});
-      if (out == null) return null;
-      final lines = out
-          .split('\n')
-          .map((l) => l.replaceFirst(RegExp(r'^\s*[-•*]\s*'), '').trim())
-          .where((l) => l.isNotEmpty)
-          .toList();
-      if (lines.isNotEmpty) {
-        _ready = true;
-        if (key != null) {
-          if (_cache.length > 100) _cache.clear();
-          _cache[key] = lines;
-        }
+      final out = (await _channel.invokeMethod<String>('summarize', {'text': text, 'prompt': prompt}))?.trim();
+      if (out == null || out.isEmpty) {
+        detail = 'The model returned no text.';
+        return null;
       }
-      return lines.isEmpty ? null : lines;
+      _ready = true;
+      if (key != null) {
+        if (_cache.length > 100) _cache.clear();
+        _cache[key] = out;
+      }
+      return out;
     } on PlatformException catch (e) {
       detail = e.code == 'downloading' ? 'The model is still downloading. Try again in a few minutes.' : (e.message ?? e.code);
       return null;
