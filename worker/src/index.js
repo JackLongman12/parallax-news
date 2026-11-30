@@ -131,7 +131,57 @@ async function health(env) {
   const meta = env.STORE ? await feedMeta(env) : {};
   const age = meta.seen ? Math.round(Date.now() / 1000 - meta.seen) : null;
   const ok = age !== null && age < STALE_UNHEALTHY;
-  return json({ ok, feedAgeSeconds: age, feedBytes: meta.size ?? null }, ok ? 200 : 503, 0);
+  const keep = env.STORE ? await env.STORE.get("keepalive", "json").catch(() => null) : null;
+  return json(
+    {
+      ok,
+      feedAgeSeconds: age,
+      feedBytes: meta.size ?? null,
+      // GitHub token health, checked once a day (see keepAlive below).
+      ghToken: keep ? keep.token : env.GH_TOKEN ? "unchecked" : "missing",
+      ghTokenExpires: keep?.expires ?? null,
+      ghTokenDaysLeft: keep?.daysLeft ?? null,
+      keepAliveDay: keep?.day ?? null,
+    },
+    ok ? 200 : 503,
+    0,
+  );
+}
+
+// ---- Keep-alive ----
+// GitHub switches off scheduled workflows after 60 days without repository
+// activity. Once a day the cron re-enables the crawler and uptime check, and
+// records when the GitHub token expires so the uptime check can warn early.
+const KEEP_WORKFLOWS = ["crawler.yml", "uptime.yml"];
+
+async function keepAlive(env) {
+  if (!env.STORE || !env.GH_TOKEN) return;
+  const day = new Date().toISOString().slice(0, 10);
+  const prev = await env.STORE.get("keepalive", "json").catch(() => null);
+  if (prev?.day === day) return; // once a day: one KV write
+  const repo = env.GH_REPO || "JackLongman12/parallax-news";
+  const headers = {
+    Authorization: `Bearer ${env.GH_TOKEN}`,
+    Accept: "application/vnd.github+json",
+    "User-Agent": "parallax-news-worker",
+  };
+  const r = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+  let token = r.ok ? "ok" : r.status === 401 ? "expired" : `error ${r.status}`;
+  // GitHub sends this header for tokens that have an expiry date.
+  const exp = r.headers.get("github-authentication-token-expiration");
+  const expDate = exp ? new Date(exp.replace(" UTC", "Z").replace(" ", "T")) : null;
+  const expires = expDate && !isNaN(expDate) ? expDate.toISOString() : exp ? exp : "never";
+  const daysLeft = expDate && !isNaN(expDate) ? Math.floor((expDate - Date.now()) / 86400000) : null;
+  if (r.ok) {
+    for (const wf of KEEP_WORKFLOWS) {
+      const e = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/enable`, {
+        method: "PUT",
+        headers,
+      });
+      if (!e.ok && e.status !== 204) token = `ok, enable ${wf} failed (${e.status})`;
+    }
+  }
+  await env.STORE.put("keepalive", JSON.stringify({ day, token, expires, daysLeft }));
 }
 
 // ---- Preview images ----
@@ -303,6 +353,7 @@ export default {
     ctx.waitUntil(
       (async () => {
         const meta = env.STORE ? await syncFeed(env) : {};
+        await keepAlive(env).catch(() => {});
         // Watchdog: restart the crawler only if it has stalled.
         const age = meta.seen ? Date.now() / 1000 - meta.seen : Infinity;
         if (!env.GH_TOKEN || age < STALE_RESTART) return;

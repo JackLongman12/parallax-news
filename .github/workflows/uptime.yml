@@ -45,3 +45,29 @@ jobs:
           else
             gh issue create --repo "$REPO" --title "$TITLE" --body "$msg"
           fi
+
+      # The Worker's GitHub token (restarts and re-enables the crawler) expires
+      # on the date it was given. Warn 30 days ahead, and when it stops working.
+      - name: Check the Worker's GitHub token
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          TITLE="Renew the Worker's GitHub token"
+          curl -s -m 20 https://parallax-news.lp-reports.workers.dev/health -o h.json || exit 0
+          state=$(jq -r '.ghToken // "missing"' h.json 2>/dev/null || echo unknown)
+          days=$(jq -r '.ghTokenDaysLeft // empty' h.json 2>/dev/null || echo "")
+          expires=$(jq -r '.ghTokenExpires // "unknown"' h.json 2>/dev/null || echo unknown)
+          echo "token=$state days_left=${days:-n/a} expires=$expires"
+          bad=""
+          case "$state" in ok|unchecked) ;; *) bad="the token is $state" ;; esac
+          if [ -n "$days" ] && [ "$days" -lt 30 ]; then bad="the token expires in $days days ($expires)"; fi
+          open=$(gh issue list --repo "$REPO" --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number')
+          if [ -z "$bad" ]; then
+            [ -n "$open" ] && gh issue close "$open" --repo "$REPO" --comment "Token is fine again (expires $expires)."
+            exit 0
+          fi
+          [ -n "$open" ] && exit 0
+          gh issue create --repo "$REPO" --title "$TITLE" --body "Parallax's Cloudflare Worker reports that $bad. Without it the Worker cannot restart a stalled crawler or stop GitHub from switching off the crawler's schedule. Make a new fine-grained token (this repo only, Actions: read and write, expiry up to 2 years), then run in the worker folder: npx wrangler secret put GH_TOKEN"
